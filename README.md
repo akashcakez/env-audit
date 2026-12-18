@@ -1,5 +1,7 @@
 # env-audit
 
+[![npm version](https://img.shields.io/npm/v/%40akashcakez%2Fenv-audit)](https://www.npmjs.com/package/@akashcakez/env-audit) [![npm downloads](https://img.shields.io/npm/dm/%40akashcakez%2Fenv-audit)](https://www.npmjs.com/package/@akashcakez/env-audit)
+
 Zero-runtime-dependency CLI and GitHub Action for `.env` schema validation, secret-redacted CI diagnostics, and environment drift detection.
 
 ## Why `env-audit`?
@@ -8,29 +10,34 @@ Missing environment variables, mismatched types, and accidentally logged secrets
 
 ## Quick Start
 
-Install from a source checkout or a packaged GitHub release. The npm registry package requires separate publication.
+Install the published package (Node.js 20 or newer):
 
 ```bash
-# Install dependencies and build
-npm install
-npm run build
+npm install -g @akashcakez/env-audit
+```
 
+Or run without a global installation using `npx @akashcakez/env-audit --help`.
+
+```bash
 # Bootstrap a schema from an existing .env.example
-node dist/cli/index.js init --env .env.example --out env.schema.json
+env-audit init --env .env.example --out env.schema.json
 
 # Validate an environment file
-node dist/cli/index.js audit --schema env.schema.json --env .env --strict
+env-audit audit --schema env.schema.json --env .env --strict
 
 # Compare two environment files for key drift
-node dist/cli/index.js diff .env.example .env.staging
+env-audit diff .env.example .env.staging
 
 # Generate a Markdown documentation table from your schema
-node dist/cli/index.js docs --schema env.schema.json
+env-audit docs --schema env.schema.json
 ```
+
+Note: version 1.0.0's `init` command overwrites the output schema if it already exists. Choose a new output path or back up the file before running it. Quoted values containing an inline comment or spanning multiple lines also have known parser limitations (issues #3 and #4).
 
 ## GitHub Action Usage
 
 ```yaml
+- uses: actions/checkout@v4
 - name: Validate environment schema
   uses: akashcakez/env-audit@v1.0.0
   with:
@@ -39,7 +46,7 @@ node dist/cli/index.js docs --schema env.schema.json
     strict: "true"
 ```
 
-For security, diagnostic outputs omit actual environment values, including undeclared values. The example above requires a published release tag.
+For security, diagnostic outputs omit actual environment values, including undeclared values. The example uses the published v1.0.0 release tag.
 
 ## Exit Codes
 
@@ -49,7 +56,7 @@ For security, diagnostic outputs omit actual environment values, including undec
 
 ## Development
 
-Run `npm ci`, `npm test`, and `npm run audit:self` before submitting changes. The initial project is a source import with security and packaging improvements; external adoption is not yet measured.
+For development from source, run `npm ci`, `npm test`, and `npm run audit:self` before submitting changes. The initial project is a source import with security and packaging improvements; external adoption is not yet measured.
 
 ## License
 
