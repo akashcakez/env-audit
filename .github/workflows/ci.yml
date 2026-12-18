@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run build & unit tests
+        run: npm test
+
+      - name: Run self-audit on example files
+        run: node dist/cli/index.js audit --schema env.schema.example.json --env .env.example --strict --format github
+
+      - name: Smoke-test the composite action
+        uses: ./action
+        with:
+          schema-path: env.schema.example.json
+          env-file: .env.example
+          strict: "true"

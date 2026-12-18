@@ -1,0 +1,51 @@
+{
+  "name": "@akashcakez/env-audit",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and GitHub Action for .env schema validation, secret-safe diagnostics, and CI/CD drift detection.",
+  "type": "module",
+  "main": "./dist/packages/core/validator.js",
+  "types": "./dist/packages/core/validator.d.ts",
+  "bin": {
+    "env-audit": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist/cli",
+    "dist/packages",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/tests/*.test.js",
+    "audit:self": "tsc && node dist/cli/index.js audit --schema env.schema.example.json --env .env.example",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "dotenv",
+    "env",
+    "environment-variables",
+    "validation",
+    "secret-detection",
+    "github-action",
+    "devops",
+    "security"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akashcakez/env-audit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/akashcakez/env-audit/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
