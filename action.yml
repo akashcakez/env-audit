@@ -1,0 +1,40 @@
+name: "env-audit Schema & Drift Check"
+description: "Validate .env files against a typed JSON schema with secret-redacted PR annotations and Job Summaries."
+author: "env-audit"
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  schema-path:
+    description: "Path to the env schema JSON file"
+    required: false
+    default: "env.schema.json"
+  env-file:
+    description: "Path to the target .env or .env.example file to validate"
+    required: false
+    default: ".env.example"
+  strict:
+    description: "Fail when undeclared variables exist in the env file"
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+
+    - name: Build and Run env-audit
+      shell: bash
+      env:
+        ACTION_ROOT: ${{ github.action_path }}
+        INPUT_SCHEMA_PATH: ${{ inputs.schema-path }}
+        INPUT_ENV_FILE: ${{ inputs.env-file }}
+        INPUT_STRICT: ${{ inputs.strict }}
+      run: |
+        npm --prefix "$ACTION_ROOT" ci --ignore-scripts
+        npm --prefix "$ACTION_ROOT" run build
+        node "$ACTION_ROOT/dist/action/entrypoint.js"

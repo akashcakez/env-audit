@@ -8,7 +8,7 @@ Missing environment variables, mismatched types, and accidentally logged secrets
 
 ## Quick Start
 
-This project is preparing its first public release. Install from this source checkout until the npm package is published.
+Install from a source checkout or a packaged GitHub release. The npm registry package requires separate publication.
 
 ```bash
 # Install dependencies and build
@@ -32,7 +32,7 @@ node dist/cli/index.js docs --schema env.schema.json
 
 ```yaml
 - name: Validate environment schema
-  uses: akashcakez/env-audit/action@v1.0.0
+  uses: akashcakez/env-audit@v1.0.0
   with:
     schema-path: env.schema.example.json
     env-file: .env.example

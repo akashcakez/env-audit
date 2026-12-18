@@ -35,7 +35,7 @@ jobs:
         run: node dist/cli/index.js audit --schema env.schema.example.json --env .env.example --strict --format github
 
       - name: Smoke-test the composite action
-        uses: ./action
+        uses: ./
         with:
           schema-path: env.schema.example.json
           env-file: .env.example
