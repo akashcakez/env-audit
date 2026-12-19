@@ -32,7 +32,7 @@ env-audit diff .env.example .env.staging
 env-audit docs --schema env.schema.json
 ```
 
-Note: version 1.0.0's `init` command overwrites the output schema if it already exists. Choose a new output path or back up the file before running it. Quoted values containing an inline comment or spanning multiple lines also have known parser limitations (issues #3 and #4).
+On the main branch, `init` refuses to overwrite an existing schema unless you explicitly pass `--force`; it also supports quoted values followed by inline comments and multiline quoted values. The published v1.0.0 package does not yet include these fixes.
 
 ## GitHub Action Usage
 
@@ -56,7 +56,7 @@ For security, diagnostic outputs omit actual environment values, including undec
 
 ## Development
 
-For development from source, run `npm ci`, `npm test`, and `npm run audit:self` before submitting changes. The initial project is a source import with security and packaging improvements; external adoption is not yet measured.
+For development from source, run `npm ci`, `npm test`, and `npm run audit:self` before submitting changes. See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines. For potential security vulnerabilities, see [SECURITY.md](SECURITY.md). External adoption is not yet measured.
 
 ## License
 
