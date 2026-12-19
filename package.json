@@ -1,6 +1,6 @@
 {
   "name": "@akashcakez/env-audit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency CLI and GitHub Action for .env schema validation, secret-safe diagnostics, and CI/CD drift detection.",
   "type": "module",
   "main": "./dist/packages/core/validator.js",
