@@ -17,7 +17,7 @@ function printHelp(): void {
 
 Usage:
   env-audit audit [--schema env.schema.json] [--env .env] [--strict] [--format table|json|github]
-  env-audit init  [--env .env.example] [--out env.schema.json]
+  env-audit init  [--env .env.example] [--out env.schema.json] [--force]
   env-audit diff  <left.env> <right.env>
   env-audit docs  [--schema env.schema.json]
 `);
@@ -54,7 +54,7 @@ function main(): void {
     case "init": {
       const envPath = getFlagValue(args, "--env", ".env.example");
       const outPath = getFlagValue(args, "--out", "env.schema.json");
-      exitCode = runInitCommand(envPath, outPath);
+      exitCode = runInitCommand(envPath, outPath, args.includes("--force"));
       break;
     }
     case "diff": {

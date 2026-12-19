@@ -37,21 +37,44 @@ export function parseDotEnv(content: string): ParsedEnvMap {
     }
 
     let rawValue = normalized.slice(eqIndex + 1).trim();
+    const quote = rawValue[0];
 
-    if (
-      (rawValue.startsWith('"') && rawValue.endsWith('"')) ||
-      (rawValue.startsWith("'") && rawValue.endsWith("'"))
-    ) {
-      const quote = rawValue[0];
-      rawValue = rawValue.slice(1, -1);
-      if (quote === '"') {
-        rawValue = rawValue.replace(/\\n/g, "\n").replace(/\\"/g, '"');
+    // Only accept a closing quote followed by whitespace or a comment.
+    // Keep physical newlines and the original assignment line number.
+    if (quote === '"' || quote === "'") {
+      let candidate = lines[i].slice(lines[i].indexOf("=") + 1).trimStart();
+      let closing = -1;
+      let lastLine = i;
+      let scanFrom = 1;
+      for (;;) {
+        for (let pos = scanFrom; pos < candidate.length; pos++) {
+          if (candidate[pos] !== quote) continue;
+          if (quote === '"') {
+            let escapes = 0;
+            for (let j = pos - 1; j >= 0 && candidate[j] === "\\"; j--) escapes++;
+            if (escapes % 2 === 1) continue;
+          }
+          if (/^\s*(?:#.*)?$/.test(candidate.slice(pos + 1))) {
+            closing = pos;
+            break;
+          }
+        }
+        if (closing >= 0 || lastLine + 1 >= lines.length) break;
+        scanFrom = candidate.length;
+        candidate += "\n" + lines[++lastLine];
+      }
+      if (closing >= 0) {
+        rawValue = candidate.slice(1, closing);
+        i = lastLine;
+        if (quote === '"') {
+          rawValue = rawValue.replace(/\\([n"\\])/g, (_, char: string) =>
+            char === "n" ? "\n" : char
+          );
+        }
       }
     } else {
       const commentIdx = rawValue.indexOf(" #");
-      if (commentIdx !== -1) {
-        rawValue = rawValue.slice(0, commentIdx).trim();
-      }
+      if (commentIdx !== -1) rawValue = rawValue.slice(0, commentIdx).trim();
     }
 
     result[key] = {
